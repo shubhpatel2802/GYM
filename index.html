@@ -1,0 +1,948 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>DesiStrong Gym | India's Fittest Community</title>
+  <!-- Google Fonts + Font Awesome CDN -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #0a0a0a;
+      color: #f0f0f0;
+      scroll-behavior: smooth;
+      line-height: 1.5;
+    }
+
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #1e1e1e;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #f97316;
+      border-radius: 10px;
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+
+    .btn {
+      display: inline-block;
+      background-color: #f97316;
+      color: white;
+      font-weight: 700;
+      padding: 0.9rem 2rem;
+      border-radius: 40px;
+      text-decoration: none;
+      letter-spacing: 0.5px;
+      transition: all 0.3s ease;
+      border: none;
+      cursor: pointer;
+      font-size: 1rem;
+      box-shadow: 0 8px 20px rgba(249, 115, 22, 0.3);
+    }
+    .btn-outline {
+      background: transparent;
+      border: 2px solid #f97316;
+      box-shadow: none;
+    }
+    .btn-outline:hover {
+      background: #f97316;
+      transform: translateY(-3px);
+    }
+    .btn:hover {
+      background-color: #ea580c;
+      transform: translateY(-3px);
+      box-shadow: 0 15px 25px rgba(249, 115, 22, 0.4);
+    }
+
+    /* WhatsApp Float Button */
+    .whatsapp-float {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      background-color: #25D366;
+      color: white;
+      border-radius: 50%;
+      width: 60px;
+      height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+      transition: all 0.3s ease;
+      z-index: 99;
+      text-decoration: none;
+      animation: pulse 1.5s infinite;
+    }
+    .whatsapp-float:hover {
+      transform: scale(1.1);
+      background-color: #128C7E;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+    }
+    @keyframes pulse {
+      0% {
+        box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7);
+      }
+      70% {
+        box-shadow: 0 0 0 15px rgba(37, 211, 102, 0);
+      }
+      100% {
+        box-shadow: 0 0 0 0 rgba(37, 211, 102, 0);
+      }
+    }
+
+    /* Small screens adjustment */
+    @media (max-width: 550px) {
+      .whatsapp-float {
+        width: 50px;
+        height: 50px;
+        font-size: 1.6rem;
+        bottom: 20px;
+        right: 20px;
+      }
+    }
+
+    header {
+      background: rgba(10, 10, 10, 0.95);
+      backdrop-filter: blur(8px);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      border-bottom: 1px solid #222;
+    }
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.2rem 0;
+      flex-wrap: wrap;
+    }
+    .logo {
+      font-size: 1.8rem;
+      font-weight: 800;
+      letter-spacing: -1px;
+    }
+    .logo span {
+      color: #f97316;
+    }
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+    .nav-links a {
+      text-decoration: none;
+      color: #ddd;
+      font-weight: 600;
+      transition: 0.2s;
+    }
+    .nav-links a:hover, .nav-links a.active {
+      color: #f97316;
+    }
+    .mobile-menu {
+      display: none;
+      font-size: 1.8rem;
+      cursor: pointer;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #000000cc, #0a0a0ae6), url('Images/1.jpg') center/cover no-repeat;
+      min-height: 90vh;
+      display: flex;
+      align-items: center;
+      text-align: center;
+      position: relative;
+    }
+    .hero-content {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+    .hero h1 {
+      font-size: 3.5rem;
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: 1rem;
+    }
+    .hero h1 span {
+      color: #f97316;
+    }
+    .hero p {
+      font-size: 1.2rem;
+      color: #ccc;
+      margin-bottom: 2rem;
+    }
+    .hero-buttons {
+      display: flex;
+      gap: 1.2rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .section-title {
+      font-size: 2.5rem;
+      font-weight: 800;
+      text-align: center;
+      margin-bottom: 2.5rem;
+      letter-spacing: -0.5px;
+    }
+    .section-title span {
+      color: #f97316;
+    }
+
+    .features {
+      padding: 5rem 0;
+      background: #0f0f0f;
+    }
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 2.5rem;
+    }
+    .feature-card {
+      background: #141414;
+      padding: 2rem 1.5rem;
+      border-radius: 24px;
+      text-align: center;
+      transition: transform 0.2s, background 0.2s;
+      border: 1px solid #252525;
+    }
+    .feature-card:hover {
+      transform: translateY(-8px);
+      background: #1b1b1b;
+      border-color: #f9731633;
+    }
+    .feature-icon {
+      font-size: 3rem;
+      color: #f97316;
+      margin-bottom: 1rem;
+    }
+    .feature-card h3 {
+      font-size: 1.5rem;
+      margin-bottom: 0.75rem;
+    }
+    .feature-card p {
+      color: #aaa;
+    }
+
+    .classes {
+      padding: 5rem 0;
+      background: #0a0a0a;
+    }
+    .class-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+    }
+    .class-item {
+      background: #111;
+      border-radius: 28px;
+      overflow: hidden;
+      transition: all 0.3s;
+      border: 1px solid #242424;
+    }
+    .class-item img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      transition: 0.3s;
+    }
+    .class-item:hover img {
+      transform: scale(1.02);
+    }
+    .class-info {
+      padding: 1.5rem;
+    }
+    .class-info h3 {
+      font-size: 1.6rem;
+      margin-bottom: 0.5rem;
+    }
+    .class-info p {
+      color: #aaa;
+      margin-bottom: 1rem;
+    }
+    .class-meta {
+      display: flex;
+      gap: 1rem;
+      font-size: 0.85rem;
+      color: #f97316;
+      font-weight: 600;
+      margin-bottom: 1.2rem;
+    }
+    .class-meta i {
+      margin-right: 5px;
+    }
+
+    .pricing {
+      padding: 5rem 0;
+      background: #0f0f0f;
+    }
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+    }
+    .price-card {
+      background: #141414;
+      border-radius: 28px;
+      padding: 2rem 1.8rem;
+      text-align: center;
+      border: 1px solid #2a2a2a;
+      transition: 0.2s;
+    }
+    .price-card.popular {
+      border: 1px solid #f97316;
+      box-shadow: 0 10px 25px rgba(249,115,22,0.2);
+      transform: scale(1.02);
+    }
+    .price-card h3 {
+      font-size: 1.8rem;
+      margin-bottom: 1rem;
+    }
+    .price {
+      font-size: 2.5rem;
+      font-weight: 800;
+      color: #f97316;
+      margin-bottom: 0.5rem;
+    }
+    .price small {
+      font-size: 1rem;
+      font-weight: 400;
+      color: #aaa;
+    }
+    .price-card ul {
+      list-style: none;
+      margin: 1.5rem 0;
+    }
+    .price-card li {
+      padding: 0.5rem 0;
+      border-bottom: 1px solid #252525;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+    .price-card li i {
+      color: #f97316;
+    }
+
+    .trainers {
+      padding: 5rem 0;
+      background: #0a0a0a;
+    }
+    .trainer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 2rem;
+    }
+    .trainer-card {
+      background: #111;
+      border-radius: 24px;
+      padding: 1.8rem;
+      text-align: center;
+      transition: 0.3s;
+      border: 1px solid #252525;
+    }
+    .trainer-card:hover {
+      transform: translateY(-6px);
+      border-color: #f9731666;
+    }
+    .trainer-img {
+      width: 150px;
+      height: 150px;
+      margin: 0 auto 1.2rem;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 3px solid #f97316;
+      object-fit: cover;
+    }
+    .trainer-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.3s;
+    }
+    .trainer-card:hover .trainer-img img {
+      transform: scale(1.05);
+    }
+    .trainer-card h4 {
+      font-size: 1.4rem;
+      margin-bottom: 0.3rem;
+    }
+    .trainer-card p {
+      color: #f97316;
+      font-weight: 600;
+      margin-bottom: 0.8rem;
+    }
+    .trainer-bio {
+      color: #aaa;
+      font-size: 0.9rem;
+    }
+
+    .testimonials {
+      padding: 5rem 0;
+      background: #0f0f0f;
+    }
+    .testimonial-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+    }
+    .testimonial {
+      background: #141414;
+      border-radius: 24px;
+      padding: 2rem;
+      border-left: 4px solid #f97316;
+    }
+    .testimonial i {
+      color: #f97316;
+      font-size: 2rem;
+      opacity: 0.7;
+      margin-bottom: 1rem;
+      display: inline-block;
+    }
+    .testimonial p {
+      font-style: italic;
+      margin-bottom: 1rem;
+      color: #ddd;
+    }
+    .client-name {
+      font-weight: 700;
+      margin-top: 0.5rem;
+    }
+
+    .contact-section {
+      padding: 5rem 0;
+      background: #0a0a0a;
+    }
+    .contact-wrapper {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      background: #111;
+      border-radius: 32px;
+      padding: 2rem;
+      border: 1px solid #252525;
+    }
+    .contact-info h3 {
+      font-size: 1.8rem;
+      margin-bottom: 1rem;
+    }
+    .contact-info p {
+      color: #aaa;
+      margin-bottom: 1.8rem;
+    }
+    .contact-details {
+      margin: 2rem 0;
+    }
+    .contact-details div {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1.2rem;
+    }
+    .contact-details i {
+      font-size: 1.4rem;
+      color: #f97316;
+      width: 30px;
+    }
+    .contact-form {
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem;
+    }
+    .form-group input, .form-group textarea {
+      width: 100%;
+      padding: 1rem;
+      background: #1e1e1e;
+      border: 1px solid #333;
+      border-radius: 16px;
+      color: white;
+      font-family: 'Inter', sans-serif;
+      transition: 0.2s;
+    }
+    .form-group input:focus, .form-group textarea:focus {
+      outline: none;
+      border-color: #f97316;
+      background: #252525;
+    }
+    .form-group textarea {
+      resize: vertical;
+      min-height: 120px;
+    }
+    .submit-btn {
+      background: #f97316;
+      border: none;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .form-message {
+      margin-top: 1rem;
+      font-size: 0.9rem;
+      text-align: center;
+      color: #4ade80;
+    }
+    .error-message {
+      color: #f87171;
+    }
+
+    .cta {
+      background: linear-gradient(90deg, #111, #1a1a1a);
+      text-align: center;
+      padding: 4rem 2rem;
+      border-top: 1px solid #2a2a2a;
+      border-bottom: 1px solid #2a2a2a;
+    }
+    .cta h2 {
+      font-size: 2rem;
+      margin-bottom: 0.8rem;
+    }
+
+    footer {
+      background: #050505;
+      padding: 3rem 0 2rem;
+      border-top: 1px solid #1f1f1f;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 2rem;
+      margin-bottom: 2.5rem;
+    }
+    .footer-col h4 {
+      font-size: 1.2rem;
+      margin-bottom: 1rem;
+      color: #f97316;
+    }
+    .footer-col p, .footer-col a {
+      color: #aaa;
+      text-decoration: none;
+      line-height: 1.8;
+    }
+    .social-links a {
+      font-size: 1.4rem;
+      margin-right: 1rem;
+      transition: 0.2s;
+    }
+    .social-links a:hover {
+      color: #f97316;
+    }
+    .copyright {
+      text-align: center;
+      padding-top: 1.5rem;
+      border-top: 1px solid #1c1c1c;
+      color: #777;
+      font-size: 0.85rem;
+    }
+
+    @media (max-width: 860px) {
+      .nav-links {
+        display: none;
+        width: 100%;
+        flex-direction: column;
+        background: #0a0a0a;
+        padding: 1rem 0;
+        gap: 1rem;
+        text-align: center;
+      }
+      .nav-links.show {
+        display: flex;
+      }
+      .mobile-menu {
+        display: block;
+      }
+      .hero h1 {
+        font-size: 2.5rem;
+      }
+      .section-title {
+        font-size: 2rem;
+      }
+      .contact-wrapper {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media (max-width: 550px) {
+      .container {
+        padding: 0 1.5rem;
+      }
+      .price-card.popular {
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<!-- FLOATING WHATSAPP BUTTON -->
+<a href="https://wa.me/916352248588?text=Hello%20DesiStrong%2C%20I%27m%20interested%20in%20your%20gym%20membership%20and%20fitness%20programs." class="whatsapp-float" target="_blank" rel="noopener noreferrer">
+  <i class="fab fa-whatsapp"></i>
+</a>
+
+<header>
+  <div class="container">
+    <div class="navbar">
+      <div class="logo">DESI<span>STRONG</span></div>
+      <div class="mobile-menu" id="mobileMenuBtn">
+        <i class="fas fa-bars"></i>
+      </div>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home" class="active">Home</a></li>
+        <li><a href="#classes">Classes</a></li>
+        <li><a href="#pricing">Membership</a></li>
+        <li><a href="#trainers">Trainers</a></li>
+        <li><a href="#contact-form-section">Contact</a></li>
+      </ul>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section id="home" class="hero">
+    <div class="container hero-content">
+      <h1>FORGE YOUR <span>FITNESS</span><br>DESI STYLE <span>STRONG</span></h1>
+      <p>India's most electric gym community | Premium equipment | Desi jugaad for results | Transform with us today!</p>
+      <div class="hero-buttons">
+        <a href="#pricing" class="btn">Join Now →</a>
+        <a href="#classes" class="btn btn-outline">Explore Classes</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="features">
+    <div class="container">
+      <h2 class="section-title">Why <span>DesiStrong</span>?</h2>
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon"><i class="fas fa-dumbbell"></i></div>
+          <h3>Pro-Level Gear</h3>
+          <p>Indigenous & imported equipment — from bumper plates to battle ropes.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon"><i class="fas fa-chalkboard-user"></i></div>
+          <h3>Desi Trainers</h3>
+          <p>India's top certified coaches who understand your fitness journey.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon"><i class="fas fa-heartbeat"></i></div>
+          <h3>Bhai-Chara Community</h3>
+          <p>Workout challenges, group motivation & weekend fit fam events.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon"><i class="fas fa-clock"></i></div>
+          <h3>5 AM - 12 AM</h3>
+          <p>Early birds & night owls — we stay open for your hustle.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="classes" class="classes">
+    <div class="container">
+      <h2 class="section-title">Signature <span>Classes</span></h2>
+      <div class="class-grid">
+        <div class="class-item">
+          <img src="Images/4.jpg" alt="HIIT">
+          <div class="class-info">
+            <h3>Agni HIIT</h3>
+            <div class="class-meta"><span><i class="far fa-clock"></i> 45 min</span> <span><i class="fas fa-fire"></i> High intensity</span></div>
+            <p>Torch calories with desi-style explosive drills & interval training.</p>
+          </div>
+        </div>
+        <div class="class-item">
+          <img src="Images/3.jpg" alt="Strength">
+          <div class="class-info">
+            <h3>Iron Sena</h3>
+            <div class="class-meta"><span><i class="far fa-clock"></i> 60 min</span> <span><i class="fas fa-weight-hanging"></i> Powerlifting</span></div>
+            <p>Build raw desi strength — squats, deadlifts, bench like a beast.</p>
+          </div>
+        </div>
+        <div class="class-item">
+          <img src="Images/2.jpg" alt="Yoga">
+          <div class="class-info">
+            <h3>Yog Shakti</h3>
+            <div class="class-meta"><span><i class="far fa-clock"></i> 50 min</span> <span><i class="fas fa-praying-hands"></i> All levels</span></div>
+            <p>Ancient flexibility + modern mobility for peak performance.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICING SECTION - NO BUTTONS -->
+  <section id="pricing" class="pricing">
+    <div class="container">
+      <h2 class="section-title">Membership <span>Plans (₹)</span></h2>
+      <div class="pricing-grid">
+        <div class="price-card">
+          <h3>Starter</h3>
+          <div class="price">₹1,499<span>/mo</span></div>
+          <ul>
+            <li><i class="fas fa-check-circle"></i> Gym access 6am–10pm</li>
+            <li><i class="fas fa-check-circle"></i> Locker & hygiene kit</li>
+            <li><i class="fas fa-check-circle"></i> 1 free PT session</li>
+            <li><i class="fas fa-times-circle"></i> Group classes</li>
+          </ul>
+        </div>
+        <div class="price-card popular">
+          <h3>Elite Pro <span style="font-size:0.7rem; background:#f97316; padding:2px 8px; border-radius:20px; margin-left:5px;">🔥 POPULAR</span></h3>
+          <div class="price">₹2,499<span>/mo</span></div>
+          <ul>
+            <li><i class="fas fa-check-circle"></i> 5am – 12am access</li>
+            <li><i class="fas fa-check-circle"></i> All group classes included</li>
+            <li><i class="fas fa-check-circle"></i> Steam & recovery zone</li>
+            <li><i class="fas fa-check-circle"></i> 2 buddy passes/month</li>
+          </ul>
+        </div>
+        <div class="price-card">
+          <h3>Annual</h3>
+          <div class="price">₹24,999<span>/year</span></div>
+          <ul>
+            <li><i class="fas fa-check-circle"></i> All Elite Pro benefits</li>
+            <li><i class="fas fa-check-circle"></i> 2 months absolutely free</li>
+            <li><i class="fas fa-check-circle"></i> DesiStrong merch kit</li>
+            <li><i class="fas fa-check-circle"></i> Priority class booking</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INDIAN TRAINERS -->
+  <section id="trainers" class="trainers">
+    <div class="container">
+      <h2 class="section-title">Meet Your <span>Desi Coaches</span></h2>
+      <div class="trainer-grid">
+        <div class="trainer-card">
+          <div class="trainer-img">
+            <img src="Images/T1.jpg" alt="Rajeev Singh">
+          </div>
+          <h4>Rajeev Singh</h4>
+          <p>Head Strength Coach</p>
+          <div class="trainer-bio">Former Mr. India competitor | 12+ years exp | Specializes in powerlifting & body recomposition.</div>
+        </div>
+        <div class="trainer-card">
+          <div class="trainer-img">
+            <img src="Images/T3.jpg" alt="Priya Sharma">
+          </div>
+          <h4>Priya Sharma</h4>
+          <p>HIIT & Functional</p>
+          <div class="trainer-bio">CrossFit level-2 trainer | Transformed 500+ women | High energy, science-based methods.</div>
+        </div>
+        <div class="trainer-card">
+          <div class="trainer-img">
+            <img src="Images/T2.jpg" alt="Arjun Nair">
+          </div>
+          <h4>Arjun Nair</h4>
+          <p>Kettlebell & Mobility</p>
+          <div class="trainer-bio">Certified SFG Coach | Helps athletes move better, stronger and injury-free.</div>
+        </div>
+        <div class="trainer-card">
+          <div class="trainer-img">
+            <img src="Images/T4.jpg" alt="Kavita Desai">
+          </div>
+          <h4>Kavita Desai</h4>
+          <p>Yoga & Recovery</p>
+          <div class="trainer-bio">800h RYT, Pranayama expert | Holistic fitness & stress relief specialist.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="testimonials">
+    <div class="container">
+      <h2 class="section-title">Desi <span>Results</span></h2>
+      <div class="testimonial-grid">
+        <div class="testimonial">
+          <i class="fas fa-quote-left"></i>
+          <p>“Best gym in town! Rajeev sir's guidance helped me add 50kg to my deadlift. The community feels like family.”</p>
+          <div class="client-name">— Amit K. (Pune)</div>
+        </div>
+        <div class="testimonial">
+          <i class="fas fa-quote-left"></i>
+          <p>“I joined for weight loss and lost 18 kgs in 6 months. Priya ma'am's HIIT sessions are killer but effective!”</p>
+          <div class="client-name">— Sneha R. (Mumbai)</div>
+        </div>
+        <div class="testimonial">
+          <i class="fas fa-quote-left"></i>
+          <p>“Cleanest facility, pro trainers, and 24/7 support. Worth every rupee. DesiStrong is my second home.”</p>
+          <div class="client-name">— Vikram S. (Delhi)</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT SECTION -->
+  <section id="contact-form-section" class="contact-section">
+    <div class="container">
+      <h2 class="section-title">Get In <span>Touch</span></h2>
+      <div class="contact-wrapper">
+        <div class="contact-info">
+          <h3>Apna fitness, ab yahan</h3>
+          <p>Visit our flagship center or give a missed call — we'll help you start your journey.</p>
+          <div class="contact-details">
+            <div><i class="fas fa-map-marker-alt"></i> Plot No. 45, Andheri East, Mumbai - 400093, Maharashtra</div>
+            <div><i class="fas fa-phone-alt"></i> +91 98765 43210 / +91 22 6123 4567</div>
+            <div><i class="fas fa-envelope"></i> hello@desistrong.in</div>
+            <div><i class="fas fa-clock"></i> Open daily: 5:00 AM – 12:00 AM</div>
+          </div>
+          <div class="social-links" style="margin-top: 1rem;">
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-facebook-f"></i></a>
+            <a href="#"><i class="fab fa-whatsapp"></i></a>
+          </div>
+        </div>
+        <div>
+          <form id="gymContactForm" class="contact-form">
+            <div class="form-group">
+              <input type="text" id="name" placeholder="Full Name" required>
+            </div>
+            <div class="form-group">
+              <input type="email" id="email" placeholder="Email Address" required>
+            </div>
+            <div class="form-group">
+              <input type="tel" id="phone" placeholder="Mobile Number" required>
+            </div>
+            <div class="form-group">
+              <textarea id="message" placeholder="Tell us about your fitness goals..." required></textarea>
+            </div>
+            <button type="submit" class="btn submit-btn">Send Message <i class="fas fa-arrow-right"></i></button>
+            <div id="formFeedback" class="form-message"></div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta">
+    <div class="container">
+      <h2>Ready to become <span style="color:#f97316;">DesiStrong</span>?</h2>
+      <p>Claim your 3-day free trial — experience the energy & transform with us.</p>
+      <a href="#contact-form-section" class="btn">Start Free Trial →</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <h4>DesiStrong Gym</h4>
+        <p>Andheri East, Mumbai - 400093<br> hello@desistrong.in<br> +91 98765 43210</p>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <p><a href="#home">Home</a><br><a href="#classes">Classes</a><br><a href="#pricing">Membership</a><br><a href="#trainers">Coaches</a></p>
+      </div>
+      <div class="footer-col">
+        <h4>Hours</h4>
+        <p>Mon-Sun: 5:00 AM – 12:00 AM<br>Elite members get 24/7 access soon</p>
+      </div>
+      <div class="footer-col">
+        <h4>Follow Us</h4>
+        <div class="social-links">
+          <a href="#"><i class="fab fa-instagram"></i></a>
+          <a href="#"><i class="fab fa-facebook-f"></i></a>
+          <a href="#"><i class="fab fa-whatsapp"></i></a>
+          <a href="#"><i class="fab fa-youtube"></i></a>
+        </div>
+      </div>
+    </div>
+    <div class="copyright">
+      &copy; 2026 DesiStrong Gym — Desi Fitness, Global Standards. All rights reserved.
+    </div>
+  </div>
+</footer>
+
+<script>
+  const mobileBtn = document.getElementById('mobileMenuBtn');
+  const navLinksEl = document.getElementById('navLinks');
+  if (mobileBtn) {
+    mobileBtn.addEventListener('click', () => {
+      navLinksEl.classList.toggle('show');
+    });
+  }
+
+  document.querySelectorAll('.nav-links a').forEach(link => {
+    link.addEventListener('click', (e) => {
+      const targetId = link.getAttribute('href');
+      if (targetId && targetId !== '#') {
+        e.preventDefault();
+        const targetElem = document.querySelector(targetId);
+        if (targetElem) {
+          targetElem.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          if (navLinksEl.classList.contains('show')) navLinksEl.classList.remove('show');
+          document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
+          link.classList.add('active');
+        }
+      }
+    });
+  });
+
+  const sections = document.querySelectorAll('section[id]');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    const scrollPos = window.scrollY + 120;
+    sections.forEach(section => {
+      const sectionTop = section.offsetTop;
+      const sectionHeight = section.clientHeight;
+      if (scrollPos >= sectionTop && scrollPos < sectionTop + sectionHeight) {
+        current = section.getAttribute('id');
+      }
+    });
+    document.querySelectorAll('.nav-links a').forEach(a => {
+      a.classList.remove('active');
+      const href = a.getAttribute('href').substring(1);
+      if (href === current) {
+        a.classList.add('active');
+      }
+    });
+  });
+
+  const contactForm = document.getElementById('gymContactForm');
+  const feedbackDiv = document.getElementById('formFeedback');
+
+  contactForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const name = document.getElementById('name').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const phone = document.getElementById('phone').value.trim();
+    const message = document.getElementById('message').value.trim();
+
+    if (!name || !email || !phone || !message) {
+      feedbackDiv.innerHTML = '<span class="error-message">❌ Kripya saare fields bharein (All fields required).</span>';
+      feedbackDiv.style.color = '#f87171';
+      return;
+    }
+    if (!email.includes('@')) {
+      feedbackDiv.innerHTML = '<span class="error-message">❌ Valid email daalein.</span>';
+      return;
+    }
+    if (phone.length < 10) {
+      feedbackDiv.innerHTML = '<span class="error-message">❌ Enter a valid 10-digit mobile number.</span>';
+      return;
+    }
+
+    feedbackDiv.innerHTML = '✅ Dhanyavaad ' + name + '! Hum 24 ghante mein aapse contact karenge. 💪';
+    feedbackDiv.style.color = '#4ade80';
+    contactForm.reset();
+    setTimeout(() => {
+      feedbackDiv.innerHTML = '';
+    }, 5000);
+  });
+</script>
+</body>
+</html>
